@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGE STORE | الرئيسية</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #0a0a0c; color: #fff; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        header { background: rgba(18, 18, 22, 0.95); padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a181b; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.7rem; font-weight: 900; color: #ef4444; letter-spacing: 1px; text-transform: uppercase; }
+        nav { display: flex; gap: 25px; }
+        nav a { color: #cbd5e1; font-weight: 500; transition: 0.3s; }
+        nav a:hover, nav a.active { color: #ef4444; }
+        .btn-login { background: #1a1214; border: 1px solid #451a1f; padding: 8px 18px; border-radius: 8px; font-weight: bold; transition: 0.3s; }
+        .btn-login:hover { border-color: #ef4444; color: #ef4444; }
+
+        .hero {
+            text-align: center;
+            padding: 130px 20px;
+            background: linear-gradient(rgba(10, 10, 12, 0.65), rgba(10, 10, 12, 0.92)), url('banner.png') center/cover no-repeat;
+            border-bottom: 2px solid #ef4444;
+        }
+        .hero-badge { display: inline-block; background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-bottom: 20px; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .hero h1 { font-size: 2.6rem; max-width: 750px; margin: 0 auto 20px; line-height: 1.3; text-shadow: 0 2px 15px rgba(0,0,0,0.8); }
+        .hero p { color: #e2e8f0; max-width: 600px; margin: 0 auto 35px; font-size: 1.1rem; text-shadow: 0 1px 10px rgba(0,0,0,0.8); }
+        .hero-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-primary { background: #ef4444; color: #fff; padding: 14px 32px; border-radius: 10px; font-weight: bold; font-size: 1.05rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35); }
+        .btn-primary:hover { background: #dc2626; }
+        .btn-secondary { background: rgba(24, 24, 29, 0.9); color: #fff; padding: 14px 32px; border-radius: 10px; font-weight: bold; font-size: 1.05rem; border: 1px solid #3f2226; transition: 0.3s; }
+        .btn-secondary:hover { border-color: #ef4444; }
+
+        .section { max-width: 1200px; margin: 70px auto; padding: 0 20px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+        .product-card { background: #131317; border: 1px solid #261a1c; border-radius: 14px; overflow: hidden; transition: 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); border-color: #ef4444; box-shadow: 0 8px 25px rgba(239, 68, 68, 0.15); }
+        .product-img { width: 100%; height: 360px; object-fit: cover; object-position: center; background: #1c1618; display: block; border-bottom: 1px solid #261a1c; }
+        .product-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .status-tag { display: inline-block; font-size: 0.8rem; color: #4ade80; margin-bottom: 8px; }
+        .product-title { font-size: 1.25rem; font-weight: bold; margin-bottom: 8px; }
+        .product-desc { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #261a1c; padding-top: 15px; }
+        .price { font-size: 1.25rem; font-weight: bold; color: #ef4444; }
+        .btn-card { background: #211719; color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: bold; transition: 0.3s; }
+        .btn-card:hover { background: #ef4444; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .feature-box { background: #131317; border: 1px solid #261a1c; padding: 25px; border-radius: 12px; }
+        .feature-box h3 { margin-bottom: 10px; color: #f87171; }
+        .feature-box p { color: #94a3b8; font-size: 0.95rem; }
+
+        footer { background: #131317; border-top: 1px solid #261a1c; text-align: center; padding: 30px 20px; margin-top: 80px; color: #64748b; font-size: 0.9rem; }
+        @media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 2rem; } .hero { padding: 90px 15px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">RAGE STORE</a>
+        <nav>
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#features">لماذا نحن؟</a>
+            <a href="login.html">حسابي</a>
+        </nav>
+        <a href="login.html" class="btn-login">تسجيل الدخول</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge">⚡ تسليم فوري وتلقائي 24/7</span>
+        <h1>وجهتك الأولى للاشتراكات والمنتجات الرقمية الموثوقة</h1>
+        <p>نوفر لك أفضل الأدوات والاشتراكات بأفضل الأسعار مع تفعيل فوري ودعم فني متواصل.</p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn-primary">تصفح المنتجات</a>
+            <a href="login.html" class="btn-secondary">إنشاء حساب جديد</a>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2>المنتجات المتوفرة</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="p1.png" alt="RobRun Arcane" class="product-img">
+                <div class="product-body">
+                    <div>
+                        <span class="status-tag">● متوفر ويعمل</span>
+                        <h3 class="product-title">RobRun - Arcane</h3>
+                        <p class="product-desc">اشتراك متكامل يتضمن جميع المميزات المتقدمة وتحديثات مستمرة.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">$25.00</span>
+                        <a href="product.html" class="btn-card">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="p2.png" alt="GTA Online Arcane" class="product-img">
+                <div class="product-body">
+                    <div>
+                        <span class="status-tag">● متوفر ويعمل</span>
+                        <h3 class="product-title">GTA Online - Arcane</h3>
+                        <p class="product-desc">وصول فوري لمكتبة واسعة من الإضافات والمزايا الحصرية.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">$19.99</span>
+                        <a href="product.html" class="btn-card">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="p3.png" alt="ARC Raiders Arcane" class="product-img">
+                <div class="product-body">
+                    <div>
+                        <span class="status-tag">● متوفر ويعمل</span>
+                        <h3 class="product-title">ARC Raiders - Arcane</h3>
+                        <p class="product-desc">أداء فائق واستجابة سريعة مع حماية وتحديثات دورية.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">$24.99</span>
+                        <a href="product.html" class="btn-card">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="p4.png" alt="Wardogs Arcane" class="product-img">
+                <div class="product-body">
+                    <div>
+                        <span class="status-tag">● متوفر ويعمل</span>
+                        <h3 class="product-title">Wardogs - Arcane</h3>
+                        <p class="product-desc">تحكم كامل ومميزات احترافية جاهزة للتفعيل الفوري.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">$29.99</span>
+                        <a href="product.html" class="btn-card">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>لماذا تختار RAGE STORE؟</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <h3>🚀 تسليم آلي فوري</h3>
+                <p>استلم مفتاح التفعيل أو بيانات اشتراكك في ثوانٍ معدودة بعد إتمام عملية الدفع.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🛡️ دفع آمن وموثوق</h3>
+                <p>ندعم بوابات دفع مشفرة ومتنوعة لضمان حماية بياناتك المالية بالكامل.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🎧 دعم فني 24/7</h3>
+                <p>فريق دعم جاهز للإجابة على استفساراتك ومساعدتك في التفعيل.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>© 2026 RAGE STORE - جميع الحقوق محفوظة.</footer>
+</body>
+</html>

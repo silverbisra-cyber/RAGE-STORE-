@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGE STORE | تسجيل الدخول</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #0d0f14; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+        a { text-decoration: none; color: inherit; }
+        header { background: #151821; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #252a38; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: #6366f1; }
+        .auth-wrapper { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .auth-card { background: #151821; border: 1px solid #252a38; border-radius: 16px; width: 100%; max-width: 400px; padding: 30px; }
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #0d0f14; padding: 5px; border-radius: 10px; margin-bottom: 25px; }
+        .tab-btn { background: none; border: none; color: #94a3b8; padding: 10px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        .tab-btn.active { background: #6366f1; color: #fff; }
+        label { display: block; margin-bottom: 6px; color: #cbd5e1; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; margin-bottom: 16px; background: #0d0f14; border: 1px solid #252a38; border-radius: 8px; color: #fff; outline: none; }
+        input:focus { border-color: #6366f1; }
+        .btn-submit { width: 100%; padding: 14px; background: #6366f1; color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">RAGE STORE</a>
+        <a href="index.html" style="color:#cbd5e1;">العودة للرئيسية ←</a>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">تسجيل الدخول</button>
+                <button class="tab-btn" id="tab-register" onclick="switchTab('register')">إنشاء حساب</button>
+            </div>
+
+            <form id="login-form" onsubmit="handleAuth(event, 'تم تسجيل الدخول بنجاح!')">
+                <label>البريد الإلكتروني</label>
+                <input type="email" placeholder="example@email.com" required>
+                <label>كلمة المرور</label>
+                <input type="password" placeholder="••••••••" required>
+                <button type="submit" class="btn-submit">دخول</button>
+            </form>
+
+            <form id="register-form" class="hidden" onsubmit="handleAuth(event, 'تم إنشاء الحساب بنجاح!')">
+                <label>اسم المستخدم</label>
+                <input type="text" placeholder="أدخل اسمك" required>
+                <label>البريد الإلكتروني</label>
+                <input type="email" placeholder="example@email.com" required>
+                <label>كلمة المرور</label>
+                <input type="password" placeholder="••••••••" required>
+                <button type="submit" class="btn-submit">إنشاء حساب جديد</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(type) {
+            document.getElementById('login-form').classList.toggle('hidden', type !== 'login');
+            document.getElementById('register-form').classList.toggle('hidden', type !== 'register');
+            document.getElementById('tab-login').classList.toggle('active', type === 'login');
+            document.getElementById('tab-register').classList.toggle('active', type === 'register');
+        }
+        function handleAuth(e, msg) {
+            e.preventDefault();
+            alert(msg);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

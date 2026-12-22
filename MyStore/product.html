@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGE STORE| تفاصيل المنتج</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #0d0f14; color: #fff; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: #151821; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #252a38; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: #6366f1; }
+        nav { display: flex; gap: 25px; }
+        nav a { color: #cbd5e1; font-weight: 500; }
+        nav a:hover { color: #6366f1; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .product-banner { width: 100%; height: 280px; border-radius: 12px; border: 1px solid #252a38; background: #151821; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #6366f1; font-weight: bold; }
+        .specs-box { background: #151821; padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid #252a38; }
+        .spec-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #252a38; }
+        .spec-item:last-child { border-bottom: none; }
+        .badge { display: inline-block; background: rgba(34,197,94,0.15); color: #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin: 10px 0 20px; }
+        .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 15px 0; }
+        .plan-card { background: #151821; border: 2px solid #252a38; padding: 15px; border-radius: 10px; cursor: pointer; }
+        .plan-card:hover, .plan-card.active { border-color: #6366f1; background: #1e2230; }
+        .plan-price { color: #6366f1; font-size: 1.2rem; font-weight: bold; margin-top: 5px; }
+        .total-box { display: flex; justify-content: space-between; align-items: center; background: #151821; padding: 15px 20px; border-radius: 10px; border: 1px solid #252a38; margin-top: 15px; }
+        .btn-buy { width: 100%; padding: 15px; background: #6366f1; color: #fff; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-buy:hover { background: #4f46e5; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">RAGE STORE</a>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="index.html#products">المنتجات</a>
+            <a href="login.html">تسجيل الدخول</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div>
+            <div class="product-banner">صورة المنتج الرئيسية</div>
+            <div class="specs-box">
+                <h3 style="margin-bottom:10px;color:#94a3b8;">المواصفات التقنية</h3>
+                <div class="spec-item"><span>نظام التشغيل:</span><span>Windows 10 / 11</span></div>
+                <div class="spec-item"><span>المعالج:</span><span>Intel & AMD</span></div>
+                <div class="spec-item"><span>الحالة:</span><span style="color:#4ade80;">متوفر ويعمل</span></div>
+                <div class="spec-item"><span>التسليم:</span><span>فوري وتلقائي</span></div>
+            </div>
+        </div>
+
+        <div>
+            <a href="index.html" style="color:#818cf8;font-size:0.9rem;">→ العودة للرئيسية</a>
+            <h1 style="margin-top:8px;">الباقة الاحترافية الشاملة</h1>
+            <span class="badge">● متوفر للتسليم الفوري</span>
+            <p style="color:#94a3b8;">وصف مختصر للمنتج الرقمي يوضح الفائدة الأساسية للمستخدم وسهولة التفعيل.</p>
+
+            <h3 style="margin-top:20px;">اختر الباقة المناسبة:</h3>
+            <div class="plans">
+                <div class="plan-card active" onclick="selectPlan(this, '$25.00')"><b>اشتراك أسبوع</b><div class="plan-price">$25.00</div></div>
+                <div class="plan-card" onclick="selectPlan(this, '$29.99')"><b>اشتراك 15 يوم</b><div class="plan-price">$29.99</div></div>
+                <div class="plan-card" onclick="selectPlan(this, '$46.99')"><b>اشتراك شهر</b><div class="plan-price">$46.99</div></div>
+                <div class="plan-card" onclick="selectPlan(this, '$324.99')"><b>اشتراك سنة</b><div class="plan-price">$324.99</div></div>
+            </div>
+
+            <div class="total-box">
+                <span style="color:#94a3b8;">الإجمالي المستحق:</span>
+                <span id="total-price" style="font-size:1.4rem;font-weight:bold;color:#6366f1;">$25.00</span>
+            </div>
+            <button class="btn-buy" onclick="alert('تم اختيار الباقة بنجاح!')">اشترِ الآن</button>
+        </div>
+    </div>
+
+    <script>
+        function selectPlan(element, price) {
+            document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('total-price').innerText = price;
+        }
+    </script>
+</body>
+</html>
